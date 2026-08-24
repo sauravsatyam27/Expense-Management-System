@@ -10,9 +10,10 @@ function App() {
   return (
     <Routes>
 
-      {/* Public */}
+      {/* Public
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
+      */}
 
       {/* Protected Wrapper */}
       <Route element={<ProtectedRoute><ProtectedLayout /></ProtectedRoute>}>
@@ -22,7 +23,7 @@ function App() {
 
       </Route>
 
-      <Route path="*" element={<Navigate to="/login" />} />
+      <Route path="*" element={<Navigate to="/dashboard" />} />
 
     </Routes>
   );

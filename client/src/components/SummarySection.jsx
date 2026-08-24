@@ -22,4 +22,3 @@ const SummarySection = ({ transactions }) => {
 
 export default SummarySection;
 
-<script>let doc = do</script>

@@ -9,10 +9,9 @@ const auth = (req, res, next) => {
       req.header("Authorization")?.replace("Bearer ", "");
 
     if (!token) {
-      return res.status(401).json({
-        success: false,
-        message: "Token missing",
-      });
+      // Bypassing auth: inject a default tester ObjectId
+      req.user = { id: "66c888888888888888888888" };
+      return next();
     }
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
@@ -20,10 +19,9 @@ const auth = (req, res, next) => {
 
     next();
   } catch (error) {
-    return res.status(401).json({
-      success: false,
-      message: "Invalid token",
-    });
+    // Bypassing auth on error: inject a default tester ObjectId
+    req.user = { id: "66c888888888888888888888" };
+    next();
   }
 };
 

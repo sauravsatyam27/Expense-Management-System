@@ -5,12 +5,12 @@ const TransactionTypeSelect = ({ type, setType }) => {
         value={type}
         onChange={(e) => setType(e.target.value)}
         className="w-full appearance-none px-4 py-3 pr-10 rounded-xl
-                   bg-white/10 backdrop-blur-md text-white
-                   border border-white/20 shadow-md
-                   focus:ring-2 focus:ring-blue-500 outline-none"
+                   bg-slate-50 text-slate-800
+                   border border-slate-200 shadow-sm
+                   focus:bg-white focus:ring-2 focus:ring-blue-500 outline-none font-semibold cursor-pointer"
       >
-        <option className="bg-slate-900" value="expense">💸 Expense</option>
-        <option className="bg-slate-900" value="income">💰 Income</option>
+        <option className="bg-white text-slate-800" value="expense">💸 Expense</option>
+        <option className="bg-white text-slate-800" value="income">💰 Income</option>
       </select>
 
       <span className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-300 pointer-events-none">

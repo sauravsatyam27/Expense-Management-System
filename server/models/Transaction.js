@@ -16,7 +16,7 @@ const transactionSchema = new mongoose.Schema(
 
     category: {
       type: String,
-      enum: ["Travel","Food","Shopping","Rent","Salary","Freelance","Other"],
+      enum: ["Salary", "Freelance", "Investment", "Gifts", "Food", "Rent", "Shopping", "Travel", "Utilities", "Entertainment", "Other"],
       required: true,
     },
     

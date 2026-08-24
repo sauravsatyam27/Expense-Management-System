@@ -1,12 +1,12 @@
 import TransactionItem from "./TransactionItem";
 
-const TransactionList = ({ transactions, onDelete }) => {
+const TransactionList = ({ transactions, onDelete, onEdit }) => {
   return (
-    <div className="space-y-4">
+    <div className="space-y-3">
       {transactions.length === 0 && (
-        <p className="text-gray-400 text-center">
-          No transactions yet
-        </p>
+        <div className="p-8 rounded-2xl bg-white/5 border border-white/10 text-center text-gray-400">
+          No transactions match the filters or none have been added yet.
+        </div>
       )}
 
       {transactions.map((t) => (
@@ -14,6 +14,7 @@ const TransactionList = ({ transactions, onDelete }) => {
           key={t._id}
           transaction={t}
           onDelete={onDelete}
+          onEdit={onEdit}
         />
       ))}
     </div>

@@ -28,56 +28,58 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="w-full bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 shadow-lg backdrop-blur-md border-b border-white/10">
+    <nav className="w-full sticky top-0 z-50 bg-white/75 backdrop-blur-xl border-b border-slate-200/80 shadow-md shadow-slate-100/50">
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         {/* LEFT */}
         <div className="flex items-center gap-3">
-          <Link to="/">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 to-pink-500 flex items-center justify-center shadow-md hover:scale-110 transition duration-300">
-              <span className="text-white font-bold text-lg">₹</span>
+          <Link to="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-110 transition-all duration-300">
+              <span className="text-white font-black text-lg">₹</span>
             </div>
+            <h1 className="text-slate-800 text-lg font-bold tracking-tight bg-gradient-to-r from-slate-900 to-indigo-950 bg-clip-text group-hover:text-blue-600 transition duration-300">
+              Expense Tracker
+            </h1>
           </Link>
-
-          <h1 className="text-white text-xl font-semibold tracking-wide">
-            Expense Management System
-          </h1>
         </div>
 
         {/* RIGHT */}
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-6">
 
           <Link to="/">
-            <button className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white rounded-lg transition">
-              <Home size={18} />
-              Home
+            <button className="flex items-center gap-2 px-4 py-2 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-800 rounded-xl border border-slate-200/60 transition cursor-pointer hover:scale-105 active:scale-95 duration-200">
+              <Home size={16} />
+              <span className="text-sm font-semibold">Home</span>
             </button>
           </Link>
 
-          <div className="relative cursor-pointer">
-            <Bell className="text-white hover:text-yellow-400 transition" size={22} />
-            <span className="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full animate-pulse"></span>
+          <div className="relative cursor-pointer hover:scale-110 transition duration-300 group">
+            <Bell className="text-slate-400 group-hover:text-amber-500 transition" size={20} />
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-rose-500 rounded-full animate-ping"></span>
+            <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-rose-500 rounded-full"></span>
           </div>
 
-          {/* 🔥 Dynamic User Name */}
-          <div className="flex items-center gap-2 px-4 py-2 bg-white/10 hover:bg-white/20 rounded-lg cursor-pointer transition">
-            <span className="text-white font-medium">
+          {/* Dynamic User Name */}
+          <div className="flex items-center gap-2 px-4 py-2 bg-slate-50 border border-slate-200/60 rounded-xl hover:bg-slate-100 transition cursor-pointer">
+            <div className="w-6 h-6 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-xs font-bold shadow-sm shadow-indigo-600/20">
+              {user?.name ? user.name[0].toUpperCase() : "U"}
+            </div>
+            <span className="text-slate-700 text-sm font-semibold hidden sm:inline">
               {user?.name || "User"}
             </span>
-            <ChevronDown size={18} className="text-white" />
           </div>
 
           {/* Logout */}
           <button
             onClick={handleLogout}
-            className="flex items-center gap-2 px-4 py-2 rounded-lg 
-                       bg-red-500/90 hover:bg-red-600 
-                       text-white font-medium
-                       shadow-md hover:shadow-red-500/40
-                       transition duration-300 hover:scale-105"
+            className="flex items-center gap-2 px-4 py-2.5 rounded-xl 
+                       bg-rose-600 hover:bg-rose-500
+                       text-white text-sm font-bold
+                       shadow-md shadow-rose-600/10 hover:shadow-rose-600/30
+                       transition duration-300 hover:scale-[1.03] active:scale-95 cursor-pointer"
           >
-            <LogOut size={18} />
-            Logout
+            <LogOut size={16} />
+            <span>Logout</span>
           </button>
 
         </div>
